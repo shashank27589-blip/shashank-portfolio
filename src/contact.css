@@ -1,0 +1,3 @@
+.phone-link{display:inline-flex;align-items:center;gap:6px;margin-left:15px;color:#92939d;font-size:11px}
+.phone-link:hover{color:#d6d1ff}
+@media(max-width:650px){.phone-link{margin:10px 0 0;display:flex}}
