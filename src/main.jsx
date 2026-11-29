@@ -41,8 +41,6 @@ function App() {
   const commands = [
     ...navItems.map(([label, href]) => ({ label: `Go to ${label}`, sub: href, action: () => { document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }); setPalette(false) } })),
     { label: 'Copy email address', sub: EMAIL, action: () => { copyEmail(); setPalette(false) } },
-    { label: 'Open SDE resume', sub: 'Primary resume · PDF', action: () => { window.open('/sde-resume.pdf', '_blank', 'noopener'); setPalette(false) } },
-    { label: 'Open Data Analyst resume', sub: 'PDF', action: () => { window.open('/analyst-resume.pdf', '_blank', 'noopener'); setPalette(false) } },
   ].filter(x => `${x.label} ${x.sub}`.toLowerCase().includes(query.toLowerCase()))
   const cardTilt = e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--rx', `${-((e.clientY-r.top)/r.height-.5)*4}deg`); e.currentTarget.style.setProperty('--ry', `${((e.clientX-r.left)/r.width-.5)*5}deg`) }
   const resetTilt = e => { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg') }
@@ -52,9 +50,9 @@ function App() {
     <header className="nav-wrap"><nav className="nav glass" aria-label="Main navigation">
       <a href="#top" className="brand" aria-label="Shashank Kashyap home"><span className="brand-mark">S<span>.</span></span><span className="brand-name">SHASHANK<br/><small>KASHYAP</small></span></a>
       <div className="nav-links">{navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
-      <div className="nav-actions"><button className="command-trigger" onClick={() => setPalette(true)} aria-label="Open command palette"><Command size={14}/><span>Quick jump</span><kbd>⌘ K</kbd></button><a className="nav-resume" href="/sde-resume.pdf" target="_blank" rel="noreferrer">SDE Resume <ArrowUpRight size={14}/></a></div>
+      <div className="nav-actions"><button className="command-trigger" onClick={() => setPalette(true)} aria-label="Open command palette"><Command size={14}/><span>Quick jump</span><kbd>⌘ K</kbd></button></div>
       <button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
-    </nav>{menu && <div className="mobile-panel glass">{navItems.map(([label, href]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}<ArrowUpRight size={14}/></a>)}<a href="/sde-resume.pdf" target="_blank" rel="noreferrer">Download SDE Resume<ArrowUpRight size={14}/></a></div>}</header>
+    </nav>{menu && <div className="mobile-panel glass">{navItems.map(([label, href]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}<ArrowUpRight size={14}/></a>)}</div>}</header>
 
     <main id="top">
       <section className="hero section-container">
@@ -63,7 +61,7 @@ function App() {
           <p className="eyebrow hero-kicker">FULL-STACK DEVELOPER <i/> AI ENGINEER</p>
           <h1>Building things<br/>that <span className="gradient-text">think<span className="period">.</span></span></h1>
           <p className="hero-description">I’m <strong>Shashank Kashyap</strong> — a developer who turns complex problems into scalable products. From production grade MERN apps to agentic AI systems, I build for what’s next.</p>
-          <div className="hero-ctas"><a className="btn btn-primary" href="/sde-resume.pdf" target="_blank" rel="noreferrer"><span className="btn-glint"/>Download SDE Resume<ArrowUpRight size={16}/></a><a className="btn btn-secondary" href="/analyst-resume.pdf" target="_blank" rel="noreferrer">Data Analyst Resume<ArrowUpRight size={15}/></a><a className="text-link" href="#work">View projects <ArrowDownRight size={15}/></a></div>
+          <div className="hero-ctas"><a className="text-link" href="#work">View projects <ArrowDownRight size={15}/></a></div>
           <div className="hero-foot"><span><MousePointer2 size={13}/> SCROLL TO EXPLORE</span><span className="hero-foot-line"/><span className="mono">IIIT AGARTALA · CSE ’27</span></div>
         </Reveal>
         <Reveal className="hero-art" delay={.15}><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-core"><div className="core-top"><span className="core-window"><i/><i/><i/></span><span className="mono">/ thinking.outside_box</span></div><div className="core-code"><span className="code-muted">01</span> <span className="code-purple">const</span> <span className="code-cyan">future</span> = {'{'}</div><div className="core-code indent"><span className="code-muted">02</span> <span className="code-orange">build</span>: <span className="code-green">"useful"</span>,</div><div className="core-code indent"><span className="code-muted">03</span> <span className="code-orange">think</span>: <span className="code-green">"systems"</span>,</div><div className="core-code indent"><span className="code-muted">04</span> <span className="code-orange">ship</span>: <span className="code-green">true</span></div><div className="core-code"><span className="code-muted">05</span> {'}'}</div><div className="core-output"><span className="output-dot"/> ALL SYSTEMS NOMINAL</div><span className="float-chip chip-ai"><Bot size={14}/> AGENTIC AI</span><span className="float-chip chip-stack"><Layers3 size={14}/> FULL-STACK</span></div><div className="hero-visual-note mono">FIG 01 — A BUILDER'S MINDSET</div></Reveal>
