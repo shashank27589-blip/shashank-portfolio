@@ -52,7 +52,13 @@ p,.socials,.stats { color:#c7c9cf }
   background:linear-gradient(130deg,#fff5,#fff1 42%,#fff3);
   box-shadow:5px 5px #35353a,6px 6px #ffffff42,0 35px 65px #0007;
 }
-.portrait img { display:block; width:100%; height:100%; position:absolute; inset:12px; width:calc(100% - 24px); height:calc(100% - 24px); object-fit:cover; border-radius:21px }
+.portrait { overflow:hidden }
+.portrait img { display:block; position:absolute; inset:12px; width:calc(100% - 24px); height:calc(100% - 24px); object-fit:cover; border-radius:21px }
+.portrait img[src="/profile.jpg"] {
+  height:calc(124% - 24px);
+  top:calc(12px - 24%);
+  clip-path:inset(19.8% 0 0 round 21px);
+}
 .tilt::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:radial-gradient(circle at var(--light,25%) 0%,#fff1,transparent 62%) }
 h2 { font-size:clamp(40px,5vw,66px); line-height:1.1; margin-bottom:38px }
 h3 { font-size:clamp(24px,2.1vw,30px); line-height:1.22; letter-spacing:-.035em; margin-bottom:14px }
